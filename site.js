@@ -59,7 +59,7 @@
     tree.width = Math.round(tw * dpr); tree.height = Math.round(th * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     stars = Array.from({length: width < 600 ? 90 : 170}, () => ({x: random() * width, y: random() * height, r: random() * 1.3 + .3, phase: random() * 6.283}));
-    flakes = Array.from({length: width < 600 ? 46 : 85}, () => ({x: random() * width, y: random() * height, r: random() * 1.8 + .5, speed: 12 + random() * 20}));
+    flakes = Array.from({length: width < 600 ? 90 : 145}, () => ({x: random() * width, y: random() * height, r: random() * 2.2 + .65, speed: 12 + random() * 24, drift: random() * 7 - 3.5, alpha: .45 + random() * .5}));
     drawTree(performance.now());
   }
   function drawSky(time, dt) {
@@ -70,9 +70,10 @@
     }
     skyCtx.globalAlpha = 1;
     for (const flake of flakes) {
-      if (!reduced) { flake.y += flake.speed * dt; if (flake.y > height) { flake.y = -5; flake.x = random() * width; } }
-      skyCtx.fillStyle = '#e6f6f4a0'; skyCtx.beginPath(); skyCtx.arc(flake.x, flake.y, flake.r, 0, 6.283); skyCtx.fill();
+      if (!reduced) { flake.y += flake.speed * dt; flake.x += flake.drift * dt; if (flake.y > height) { flake.y = -5; flake.x = random() * width; } if (flake.x < -5) flake.x = width + 5; if (flake.x > width + 5) flake.x = -5; }
+      skyCtx.globalAlpha = flake.alpha; skyCtx.fillStyle = '#f4fffc'; skyCtx.beginPath(); skyCtx.arc(flake.x, flake.y, flake.r, 0, 6.283); skyCtx.fill();
     }
+    skyCtx.globalAlpha = 1;
     if (!reduced) {
       meteorClock += dt;
       if (meteorClock > 7 + random() * 5) { meteorClock = 0; addMeteor(); }
@@ -217,6 +218,11 @@
     }
     let phraseIndex = 0;
     setInterval(() => { $('#gatePhrase').textContent = config.countdownPhrases[++phraseIndex % config.countdownPhrases.length]; }, 6500);
+    $('#dailyWish').addEventListener('click', () => {
+      const phrase = config.countdownPhrases[Math.floor(Math.random() * config.countdownPhrases.length)];
+      announce(phrase);
+      if (!reduced) for (let i = 0; i < 3; i++) setTimeout(addMeteor, i * 230);
+    });
     return;
   }
 

@@ -5,7 +5,11 @@ window.NAVIDAD_AMIGOS = {
     'Hay amistades que iluminan incluso las noches más largas.',
     'Un regalo pequeño puede guardar una sonrisa enorme.',
     'Falta menos para celebrar nuestra amistad esta Navidad.',
-    'Cada estrella trae un deseo bonito para los cuatro.'
+    'Cada estrella trae un deseo bonito para los cuatro.',
+    'Que esta Navidad nos regale tiempo para volver a reír juntos.',
+    'Sandra, Sthefania, Axel e Ismael: cuatro historias bajo el mismo cielo.',
+    'La mejor luz del árbol es la amistad que compartimos.',
+    'Si cae una estrella, pidamos otro año lleno de buenos momentos.'
   ],
   starWishes: [
     'Que las buenas amistades nos acompañen en cada aventura.',
