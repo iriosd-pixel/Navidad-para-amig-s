@@ -130,6 +130,7 @@
   if (!person) {
     const pad = value => String(value).padStart(2, '0');
     const dialog = $('#nameDialog');
+    const testDialog = $('#testDialog');
     const isIsmaelTest = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('solo') === 'ismael';
     if (isIsmaelTest) {
       $('#dialogTitle').textContent = 'Vista previa para Ismael';
@@ -144,13 +145,37 @@
       $('#minutes').textContent = pad(Math.floor(total % 3600 / 60));
       $('#seconds').textContent = pad(total % 60);
       if (remaining === 0 && !unlocked) {
-        unlocked = true; $('#enterButton').hidden = false;
+        unlocked = true; $('#enterButton').hidden = false; $('#publicTest').hidden = true;
+        if (testDialog.open) testDialog.close();
         dialog.showModal(); $('#personName').focus();
       }
     }
     tick(); setInterval(tick, 1000);
     $('#enterButton').addEventListener('click', () => dialog.showModal());
     const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, ' ');
+    $('#publicTest').addEventListener('click', () => {
+      if (Date.now() >= release) return;
+      $('#testError').textContent = '';
+      $('#testCredential').value = '';
+      testDialog.showModal(); $('#testCredential').focus();
+    });
+    $('#closeTest').addEventListener('click', () => testDialog.close());
+    $('#testForm').addEventListener('submit', event => {
+      event.preventDefault();
+      if (Date.now() >= release) return;
+      if (normalize($('#testCredential').value) !== normalize('amor mío')) {
+        $('#testError').textContent = 'La credencial no coincide.';
+        return;
+      }
+      try {
+        sessionStorage.setItem('amigos-persona', 'ismael');
+        sessionStorage.setItem('amigos-test-ismael', '1');
+      } catch {
+        $('#testError').textContent = 'Activa el almacenamiento de este navegador para continuar.';
+        return;
+      }
+      location.assign('ismael.html?prueba=1');
+    });
     $('#nameForm').addEventListener('submit', event => {
       event.preventDefault();
       if (Date.now() < release) return;
@@ -179,7 +204,8 @@
   }
 
   // Las cuatro rutas son páginas independientes; la elección del nombre vive en la sesión.
-  if (Date.now() < release || sessionStorage.getItem('amigos-persona') !== page) {
+  const isPublicTest = page === 'ismael' && new URLSearchParams(location.search).get('prueba') === '1' && sessionStorage.getItem('amigos-test-ismael') === '1';
+  if ((Date.now() < release && !isPublicTest) || sessionStorage.getItem('amigos-persona') !== page) {
     location.replace('index.html'); return;
   }
   document.body.style.setProperty('--accent', person.color);

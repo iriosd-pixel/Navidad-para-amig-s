@@ -11,3 +11,6 @@ body[data-page="axel"]{background:radial-gradient(circle at 75% 36%,#28657066,tr
 body[data-page="sandra"] .personal-copy::before,body[data-page="sthefania"] .personal-copy::before,body[data-page="axel"] .personal-copy::before,body[data-page="ismael"] .personal-copy::before{display:block;font:48px Georgia,serif;color:var(--accent);text-shadow:0 0 25px var(--accent);margin-bottom:8px}
 body[data-page="sandra"] .personal-copy::before{content:'❀'}body[data-page="sthefania"] .personal-copy::before{content:'✧'}body[data-page="axel"] .personal-copy::before{content:'❄'}body[data-page="ismael"] .personal-copy::before{content:'✦'}
 .test-access{margin:18px 12px 0 0;border-color:#c9e9d4aa;background:#143c39e6;color:#e7f6e8}
+.public-test{margin:18px 12px 0 0;border-color:#e6cb8aaa;background:#2c463d;color:#fae5bc}
+.name-dialog{position:relative}
+.test-close{position:absolute;right:12px;top:12px;width:44px;height:44px;border:1px solid #e6cb8a77;border-radius:50%;background:#102b32;color:#f9e9ca;font-size:26px}
