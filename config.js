@@ -7,6 +7,13 @@ window.NAVIDAD_AMIGOS = {
     'Falta menos para celebrar nuestra amistad esta Navidad.',
     'Cada estrella trae un deseo bonito para los cuatro.'
   ],
+  starWishes: [
+    'Que las buenas amistades nos acompañen en cada aventura.',
+    'Ojalá el próximo año nos encuentre riendo juntos otra vez.',
+    'Un deseo para los cuatro: tiempo, salud y momentos felices.',
+    'Que cada estrella nos recuerde una historia compartida.'
+  ],
+  starChallenge: '¡Conseguiste diez estrellas! El mejor regalo de este cielo es tener amigos con quienes compartirlo.',
   people: {
     ismael: {
       name: 'Ismael Ríos', short: 'Ismael', aliases: ['Ismael', 'Ismael Ríos', 'Ismael Rios'],

@@ -34,7 +34,7 @@
   const ctx = tree.getContext('2d');
   let width = 1, height = 1, tw = 1, th = 1, dpr = 1, frame = 0;
   let yaw = .3, tilt = .08, dragging = false, lastTime = 0;
-  let flakes = [], stars = [];
+  let flakes = [], stars = [], meteors = [], meteorClock = 0;
   let seed = 13461;
   const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
   const points = [];
@@ -73,6 +73,23 @@
       if (!reduced) { flake.y += flake.speed * dt; if (flake.y > height) { flake.y = -5; flake.x = random() * width; } }
       skyCtx.fillStyle = '#e6f6f4a0'; skyCtx.beginPath(); skyCtx.arc(flake.x, flake.y, flake.r, 0, 6.283); skyCtx.fill();
     }
+    if (!reduced) {
+      meteorClock += dt;
+      if (meteorClock > 7 + random() * 5) { meteorClock = 0; addMeteor(); }
+      meteors = meteors.filter(meteor => meteor.life > 0);
+      for (const meteor of meteors) {
+        meteor.x += meteor.vx * dt; meteor.y += meteor.vy * dt; meteor.life -= dt;
+        const tail = skyCtx.createLinearGradient(meteor.x, meteor.y, meteor.x - meteor.vx * .26, meteor.y - meteor.vy * .26);
+        tail.addColorStop(0, `rgba(255,237,182,${Math.min(1,meteor.life * 2)})`);
+        tail.addColorStop(1, 'rgba(255,237,182,0)');
+        skyCtx.strokeStyle = tail; skyCtx.lineWidth = 2; skyCtx.beginPath();
+        skyCtx.moveTo(meteor.x, meteor.y); skyCtx.lineTo(meteor.x - meteor.vx * .26, meteor.y - meteor.vy * .26); skyCtx.stroke();
+      }
+    }
+  }
+  function addMeteor() {
+    if (reduced) return;
+    meteors.push({x: random() * width * .8, y: random() * height * .38, vx: 250 + random() * 160, vy: 95 + random() * 90, life: 1.4});
   }
   const start = performance.now();
   function drawTree(time) {
@@ -260,5 +277,30 @@
     if (reduced) { announce('Un deseo de invierno para ti ❄'); return; }
     for (const flake of flakes) { flake.y = -random() * height; flake.speed += 12; }
     announce('¡Una nevada para celebrar nuestra amistad! ❄');
+  });
+  $('#starShower').addEventListener('click', () => {
+    if (!reduced) for (let i = 0; i < 7; i++) setTimeout(addMeteor, i * 190);
+    announce(config.starWishes[Math.floor(Math.random() * config.starWishes.length)]);
+  });
+  const starField = $('#starField'), starScore = $('#starScore'), starToggle = $('#starGameToggle');
+  let caught = 0;
+  starToggle.addEventListener('click', () => {
+    const showing = !starField.hidden;
+    starField.hidden = showing; starScore.hidden = showing;
+    starToggle.setAttribute('aria-expanded', String(!showing));
+    starToggle.textContent = showing ? 'Atrapa estrellas ✦' : 'Cerrar juego ✦';
+    if (showing || starField.childElementCount) return;
+    for (let i = 0; i < 10; i++) {
+      const star = document.createElement('button');
+      star.type = 'button'; star.className = 'catch-star'; star.textContent = '✦';
+      star.setAttribute('aria-label', `Atrapar estrella ${i + 1}`);
+      star.style.setProperty('--delay', `${i * -.41}s`);
+      star.addEventListener('click', () => {
+        star.disabled = true; star.classList.add('caught');
+        starScore.textContent = `${++caught} de 10 estrellas`;
+        if (caught === 10) { announce(config.starChallenge); starScore.textContent = '¡10 de 10! ' + config.starChallenge; if (!reduced) for (let n = 0; n < 6; n++) setTimeout(addMeteor, n * 150); }
+      });
+      starField.append(star);
+    }
   });
 })();
