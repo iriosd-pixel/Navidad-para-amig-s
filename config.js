@@ -49,9 +49,18 @@ window.NAVIDAD_AMIGOS = {
     },
     sandra: {
       name: 'Sandra Alvarado', short: 'Sandra', aliases: ['Sandra', 'Sandra Alvarado'],
-      page: 'sandra.html', color: '#e8ad9f', secondary: '#c7d4a3', symbol: '❀',
-      heading: 'Un jardín de luces para ti',
-      intro: 'Sandra, preparé este pequeño rincón navideño para recordarte que tu amistad tiene un lugar muy bonito en nuestro grupo.',
+      page: 'sandra.html', color: '#a3d8ff', secondary: '#e9b6f4', symbol: '✦',
+      heading: 'Una Navidad azul para Sandra',
+      intro: 'Sandra, este rincón se llenó de azul, estrellas y Stitch para celebrar tu amistad. Aquí cada regalo guarda una sonrisa de nuestro grupo.',
+      galleryTitle: 'Un corazón lleno de Stitch',
+      galleryIntro: 'Un pequeño álbum azul para volver a sonreír cuando quieras.',
+      gallery: [
+        { image: 'assets/friends/stitch-saludo.webp', caption: 'Una amistad que siempre encuentra cómo saludar' },
+        { image: 'assets/friends/stitch-navidad.webp', caption: 'Una noche azul, luces y mucha alegría' },
+        { image: 'assets/friends/stitch-collage.webp', caption: 'Hay espacio para cada versión de ti' },
+        { image: 'assets/friends/stitch-sonrisa.webp', caption: 'Tu sonrisa también es parte de esta Navidad' },
+        { image: 'assets/friends/stitch-alegria.webp', caption: 'Un abrazo de amistad, a nuestra manera' }
+      ],
       closing: 'Ojalá esta Navidad te regale tranquilidad, risas sinceras y personas que sepan apreciar tu amistad. Feliz Navidad, Sandra.',
       gifts: [
         ['Una flor de invierno', 'Incluso en los días fríos pueden crecer cosas hermosas. Que siempre encuentres motivos para florecer.'],
@@ -64,9 +73,19 @@ window.NAVIDAD_AMIGOS = {
     },
     sthefania: {
       name: 'Sthefania Cedeño', short: 'Sthefania', aliases: ['Sthefania', 'Sthefania Cedeño', 'Sthefania Cedeno'],
-      page: 'sthefania.html', color: '#cbb6ef', secondary: '#a6d8df', symbol: '✧',
-      heading: 'Un cielo de deseos para ti',
-      intro: 'Sthefania, entre todas estas estrellas hay un espacio para celebrar tu amistad y los momentos que todavía nos esperan.',
+      page: 'sthefania.html', color: '#d7b5ff', secondary: '#91d8ff', symbol: '✧',
+      heading: 'Tu universo de invierno y anime',
+      intro: 'Sthefania, Gojo, Grimmjow e Itto llegaron a esta Navidad para acompañar tus seis regalos. Que nunca te falten aventuras ni amigos con quienes reír.',
+      galleryTitle: 'Tu galería de personajes',
+      galleryIntro: 'Tres mundos de anime bajo un mismo cielo navideño.',
+      gallery: [
+        { image: 'assets/friends/grimmjow-collage.webp', caption: 'Grimmjow · una chispa de energía' },
+        { image: 'assets/friends/grimmjow-luna.webp', caption: 'Grimmjow · un cielo para soñar' },
+        { image: 'assets/friends/itto-festival.webp', caption: 'Itto · el espíritu de la fiesta' },
+        { image: 'assets/friends/itto-retrato.webp', caption: 'Itto · una aventura inesperada' },
+        { image: 'assets/friends/anime-luz.webp', caption: 'Una pausa entre luces de invierno' },
+        { image: 'assets/friends/gojo-invierno.webp', caption: 'Gojo · una sonrisa entre estrellas' }
+      ],
       closing: 'Que sigas encontrando caminos propios, motivos para sonreír y amigos que celebren tus logros. Feliz Navidad, Sthefania.',
       gifts: [
         ['Una estrella', 'Para que recuerdes que tus ideas y tus sueños merecen un lugar en el cielo.'],
@@ -80,8 +99,10 @@ window.NAVIDAD_AMIGOS = {
     axel: {
       name: 'Axel Jiménez', short: 'Axel', aliases: ['Axel', 'Axel Jiménez', 'Axel Jimenez'],
       page: 'axel.html', color: '#8bcbd1', secondary: '#e8be85', symbol: '❄',
-      heading: 'Un bosque de aventuras para ti',
-      intro: 'Axel, este bosque de Navidad guarda seis pequeños regalos para celebrar que eres parte de nuestra amistad.',
+      heading: 'Tu aventura anime de Navidad',
+      intro: 'Axel, esta noche tiene su propia aventura: un cielo de invierno, seis regalos y un rincón con estilo anime hecho para ti.',
+      galleryTitle: 'Tu rincón de anime',
+      galleryIntro: 'Una escena original de invierno para tu aventura. Pronto podremos sumar tus personajes favoritos.',
       closing: 'Que el próximo año te encuentre con energía para tus proyectos, buenos momentos y amigos a tu lado. Feliz Navidad, Axel.',
       gifts: [
         ['Una brújula', 'Para recordar que siempre puedes encontrar caminos nuevos, aunque aún no sepas a dónde llevan.'],

@@ -244,10 +244,52 @@
   }
   document.body.style.setProperty('--accent', person.color);
   document.body.style.setProperty('--secondary', person.secondary);
+  if (person.gallery?.length) {
+    const brand = $('.brand');
+    brand.firstChild.textContent = '';
+    const badge = document.createElement('img');
+    badge.className = 'friend-logo'; badge.src = person.gallery[0].image;
+    badge.alt = ''; badge.width = 52; badge.height = 52;
+    brand.prepend(badge);
+    brand.querySelector('span').innerHTML = `UNA NAVIDAD<br><b>PARA ${person.short.toUpperCase()}</b>`;
+  }
   $('#personalEyebrow').textContent = `UNA NAVIDAD PARA ${person.name.toUpperCase()}`;
   $('#personalHeading').textContent = person.heading;
   $('#personalIntro').textContent = person.intro;
   $('#personalClosing').textContent = person.closing;
+  const gallery = person.gallery || [];
+  const feature = $('#friendFeature');
+  if (feature) {
+    $('#featureTitle').textContent = person.galleryTitle || 'Tu escena de Navidad';
+    $('#featureIntro').textContent = person.galleryIntro || '';
+    if (gallery.length) {
+      const main = $('#featureImage'), caption = $('#featureCaption'), thumbs = $('#featureThumbs');
+      let selected = 0;
+      const show = index => {
+        selected = (index + gallery.length) % gallery.length;
+        main.src = gallery[selected].image;
+        main.alt = gallery[selected].caption;
+        caption.textContent = gallery[selected].caption;
+        [...thumbs.children].forEach((button, i) => button.setAttribute('aria-current', String(i === selected)));
+      };
+      gallery.forEach((item, i) => {
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'feature-thumb';
+        button.setAttribute('aria-label', `Ver imagen ${i + 1}: ${item.caption}`);
+        const image = document.createElement('img'); image.src = item.image;
+        image.alt = ''; image.loading = 'lazy'; image.decoding = 'async';
+        button.append(image); button.addEventListener('click', () => show(i)); thumbs.append(button);
+      });
+      $('#featurePrevious').addEventListener('click', () => show(selected - 1));
+      $('#featureNext').addEventListener('click', () => show(selected + 1));
+      show(0);
+    } else {
+      feature.classList.add('feature-original');
+      $('#featureVisual').hidden = true;
+      $('#featureThumbs').hidden = true;
+      $('#featureControls').hidden = true;
+    }
+  }
   const savedKey = `amigos-regalos-${page}`;
   let opened = [];
   try { opened = JSON.parse(localStorage.getItem(savedKey) || '[]').filter(i => Number.isInteger(i) && i >= 0 && i < person.gifts.length); } catch {}
@@ -274,6 +316,13 @@
         $('#giftNumber').textContent = `REGALO ${index + 1} DE ${person.gifts.length}`;
         $('#giftTitle').textContent = person.gifts[index][0];
         $('#giftMessage').textContent = person.gifts[index][1];
+        const giftImage = $('#giftImage');
+        if (giftImage) {
+          const picture = gallery[index % gallery.length];
+          giftImage.hidden = !picture;
+          if (picture) { giftImage.src = picture.image; giftImage.alt = picture.caption; }
+          else giftImage.removeAttribute('src');
+        }
         seen.add(index);
         try { localStorage.setItem(savedKey, JSON.stringify([...seen])); } catch {}
         update(); giftDialog.showModal();
