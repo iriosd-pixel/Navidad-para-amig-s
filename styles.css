@@ -10,3 +10,4 @@ body[data-page="sthefania"]{background:radial-gradient(circle at 75% 30%,#51466d
 body[data-page="axel"]{background:radial-gradient(circle at 75% 36%,#28657066,transparent 40%),linear-gradient(135deg,#061a27,#173c3d 65%,#091623)}
 body[data-page="sandra"] .personal-copy::before,body[data-page="sthefania"] .personal-copy::before,body[data-page="axel"] .personal-copy::before,body[data-page="ismael"] .personal-copy::before{display:block;font:48px Georgia,serif;color:var(--accent);text-shadow:0 0 25px var(--accent);margin-bottom:8px}
 body[data-page="sandra"] .personal-copy::before{content:'❀'}body[data-page="sthefania"] .personal-copy::before{content:'✧'}body[data-page="axel"] .personal-copy::before{content:'❄'}body[data-page="ismael"] .personal-copy::before{content:'✦'}
+.test-access{margin:18px 12px 0 0;border-color:#c9e9d4aa;background:#143c39e6;color:#e7f6e8}

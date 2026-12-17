@@ -130,6 +130,11 @@
   if (!person) {
     const pad = value => String(value).padStart(2, '0');
     const dialog = $('#nameDialog');
+    const isIsmaelTest = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('solo') === 'ismael';
+    if (isIsmaelTest) {
+      $('#dialogTitle').textContent = 'Vista previa para Ismael';
+      $('#personName').placeholder = 'Escribe Ismael o Ismael Ríos';
+    }
     let unlocked = false;
     function tick() {
       const remaining = Math.max(0, release - Date.now());
@@ -152,6 +157,7 @@
       const name = normalize($('#personName').value);
       const match = Object.entries(config.people).find(([, entry]) => entry.aliases.some(alias => normalize(alias) === name));
       if (!match) { $('#nameError').textContent = 'No encontré ese nombre. Prueba con tu primer nombre o con tu nombre y apellido.'; return; }
+      if (isIsmaelTest && match[0] !== 'ismael') { $('#nameError').textContent = 'Esta vista de prueba es solo para Ismael.'; return; }
       sessionStorage.setItem('amigos-persona', match[0]);
       const preview = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('vista-previa') === '1';
       location.assign(match[1].page + (preview ? '?vista-previa=1' : ''));
