@@ -33,33 +33,33 @@
   const tree = person ? $('#personalTree') : $('#gateTree');
   const ctx = tree.getContext('2d');
   let width = 1, height = 1, tw = 1, th = 1, dpr = 1, frame = 0;
-  let yaw = .3, tilt = .08, dragging = false, lastTime = 0;
+  let yaw = .3, tilt = .08, dragging = false, lastTime = 0, lastPaint = 0;
   let flakes = [], stars = [], meteors = [], meteorClock = 0;
   let seed = 13461;
   const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
   const points = [];
-  for (let i = 0; i < 1900; i++) {
+  for (let i = 0; i < (innerWidth < 900 ? 900 : 1900); i++) {
     const y = random(), a = random() * 6.283, r = (1 - y) * (.31 + random() * .12);
     points.push({x: Math.cos(a) * r, z: Math.sin(a) * r, y, type: 'leaf', size: 1 + random() * 1.9, phase: random() * 6.283, color: random()});
   }
-  for (let i = 0; i < 700; i++) {
+  for (let i = 0; i < (innerWidth < 900 ? 380 : 700); i++) {
     const y = random() * .96, a = random() * 6.283, r = (1 - y) * .43;
     points.push({x: Math.cos(a) * r, z: Math.sin(a) * r, y, type: 'light', size: 1.2 + random() * 1.7, phase: random() * 6.283, color: random()});
   }
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < (innerWidth < 900 ? 55 : 80); i++) {
     const y = .05 + random() * .84, a = random() * 6.283, r = (1 - y) * .45;
     points.push({x: Math.cos(a) * r, z: Math.sin(a) * r, y, type: 'ball', size: 2.3 + random() * 2, phase: 0, color: random()});
   }
   function resize() {
     width = innerWidth; height = innerHeight;
-    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    dpr = Math.min(devicePixelRatio || 1, width < 900 ? 1.25 : 1.5);
     sky.width = Math.round(width * dpr); sky.height = Math.round(height * dpr);
     skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const rect = tree.getBoundingClientRect(); tw = rect.width; th = rect.height;
     tree.width = Math.round(tw * dpr); tree.height = Math.round(th * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     stars = Array.from({length: width < 600 ? 90 : 170}, () => ({x: random() * width, y: random() * height, r: random() * 1.3 + .3, phase: random() * 6.283}));
-    flakes = Array.from({length: width < 600 ? 90 : 145}, () => ({x: random() * width, y: random() * height, r: random() * 2.2 + .65, speed: 12 + random() * 24, drift: random() * 7 - 3.5, alpha: .45 + random() * .5}));
+    flakes = Array.from({length: width < 600 ? 70 : 115}, () => ({x: random() * width, y: random() * height, r: random() * 2.2 + .65, speed: 12 + random() * 24, drift: random() * 7 - 3.5, alpha: .45 + random() * .5}));
     drawTree(performance.now());
   }
   function drawSky(time, dt) {
@@ -133,6 +133,8 @@
     ctx.globalAlpha = 1; ctx.shadowBlur = 0;
   }
   function animate(time) {
+    if (!reduced && time - lastPaint < (width < 900 ? 33 : 22)) { frame = requestAnimationFrame(animate); return; }
+    lastPaint = time;
     const dt = Math.min(40, time - (lastTime || time)) / 1000; lastTime = time;
     if (!reduced && !dragging && tree.dataset.auto !== 'false') yaw += dt * .22;
     drawSky(time, dt); drawTree(time);
@@ -148,12 +150,6 @@
   if (!person) {
     const pad = value => String(value).padStart(2, '0');
     const dialog = $('#nameDialog');
-    const testDialog = $('#testDialog');
-    const isIsmaelTest = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('solo') === 'ismael';
-    if (isIsmaelTest) {
-      $('#dialogTitle').textContent = 'Vista previa para Ismael';
-      $('#personName').placeholder = 'Escribe Ismael o Ismael Ríos';
-    }
     let unlocked = false;
     function tick() {
       const remaining = Math.max(0, release - Date.now());
@@ -163,44 +159,19 @@
       $('#minutes').textContent = pad(Math.floor(total % 3600 / 60));
       $('#seconds').textContent = pad(total % 60);
       if (remaining === 0 && !unlocked) {
-        unlocked = true; $('#enterButton').hidden = false; $('#publicTest').hidden = true;
-        if (testDialog.open) testDialog.close();
+        unlocked = true; $('#enterButton').hidden = false;
         dialog.showModal(); $('#personName').focus();
       }
     }
     tick(); setInterval(tick, 1000);
     $('#enterButton').addEventListener('click', () => dialog.showModal());
     const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, ' ');
-    $('#publicTest').addEventListener('click', () => {
-      if (Date.now() >= release) return;
-      $('#testError').textContent = '';
-      $('#testCredential').value = '';
-      testDialog.showModal(); $('#testCredential').focus();
-    });
-    $('#closeTest').addEventListener('click', () => testDialog.close());
-    $('#testForm').addEventListener('submit', event => {
-      event.preventDefault();
-      if (Date.now() >= release) return;
-      if (normalize($('#testCredential').value) !== normalize('amor mío')) {
-        $('#testError').textContent = 'La credencial no coincide.';
-        return;
-      }
-      try {
-        sessionStorage.setItem('amigos-persona', 'ismael');
-        sessionStorage.setItem('amigos-test-ismael', '1');
-      } catch {
-        $('#testError').textContent = 'Activa el almacenamiento de este navegador para continuar.';
-        return;
-      }
-      location.assign('ismael.html?prueba=1');
-    });
     $('#nameForm').addEventListener('submit', event => {
       event.preventDefault();
       if (Date.now() < release) return;
       const name = normalize($('#personName').value);
       const match = Object.entries(config.people).find(([, entry]) => entry.aliases.some(alias => normalize(alias) === name));
       if (!match) { $('#nameError').textContent = 'No encontré ese nombre. Prueba con tu primer nombre o con tu nombre y apellido.'; return; }
-      if (isIsmaelTest && match[0] !== 'ismael') { $('#nameError').textContent = 'Esta vista de prueba es solo para Ismael.'; return; }
       sessionStorage.setItem('amigos-persona', match[0]);
       const preview = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('vista-previa') === '1';
       location.assign(match[1].page + (preview ? '?vista-previa=1' : ''));
@@ -248,7 +219,7 @@
               if (round !== currentRound) return;
               for (const item of [other, card]) { item.classList.remove('revealed'); item.textContent = '✦'; item.setAttribute('aria-label', 'Carta tapada'); }
               waiting = false;
-            }, reduced ? 350 : 850);
+            }, reduced ? 250 : 600);
           }
         });
         pairsGrid.append(card);
@@ -268,8 +239,7 @@
   }
 
   // Las cuatro rutas son páginas independientes; la elección del nombre vive en la sesión.
-  const isPublicTest = page === 'ismael' && new URLSearchParams(location.search).get('prueba') === '1' && sessionStorage.getItem('amigos-test-ismael') === '1';
-  if ((Date.now() < release && !isPublicTest) || sessionStorage.getItem('amigos-persona') !== page) {
+  if (Date.now() < release || sessionStorage.getItem('amigos-persona') !== page) {
     location.replace('index.html'); return;
   }
   document.body.style.setProperty('--accent', person.color);
@@ -307,7 +277,7 @@
         seen.add(index);
         try { localStorage.setItem(savedKey, JSON.stringify([...seen])); } catch {}
         update(); giftDialog.showModal();
-      }, reduced ? 0 : 520);
+      }, reduced ? 0 : 280);
     });
     $('#giftGrid').append(button);
   });

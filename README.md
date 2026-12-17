@@ -3,6 +3,7 @@
 Esta página es independiente de la sorpresa anterior. Cuando se active GitHub Pages, su enlace público será `https://iriosd-pixel.github.io/Navidad-para-amig-s/`.
 
 - La portada abre el **25 de diciembre de 2026 a las 00:00, hora de Ecuador**.
+- El acceso temporal público fue retirado; antes de esa fecha las páginas personales redirigen a la portada.
 - Al terminar el conteo aparece una ventana para escribir el nombre. Se aceptan el primer nombre o el nombre completo de Ismael, Sandra, Sthefania y Axel, con o sin tildes.
 - Cada persona entra a su archivo `.html` con un diseño, seis regalos y mensajes distintos.
 - Los mensajes, nombres y fecha se editan en [`config.js`](config.js). Los estilos están en [`styles.css`](styles.css) y la interacción en [`site.js`](site.js).
