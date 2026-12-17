@@ -252,6 +252,10 @@
     badge.alt = ''; badge.width = 52; badge.height = 52;
     brand.prepend(badge);
     brand.querySelector('span').innerHTML = `UNA NAVIDAD<br><b>PARA ${person.short.toUpperCase()}</b>`;
+  } else if (page === 'axel') {
+    const brand = $('.brand');
+    brand.firstChild.textContent = '☾ ';
+    brand.querySelector('span').innerHTML = 'UNA NAVIDAD<br><b>PARA AXEL</b>';
   }
   $('#personalEyebrow').textContent = `UNA NAVIDAD PARA ${person.name.toUpperCase()}`;
   $('#personalHeading').textContent = person.heading;
@@ -318,7 +322,7 @@
         $('#giftMessage').textContent = person.gifts[index][1];
         const giftImage = $('#giftImage');
         if (giftImage) {
-          const picture = gallery[index % gallery.length];
+          const picture = gallery.length ? gallery[index % gallery.length] : null;
           giftImage.hidden = !picture;
           if (picture) { giftImage.src = picture.image; giftImage.alt = picture.caption; }
           else giftImage.removeAttribute('src');
