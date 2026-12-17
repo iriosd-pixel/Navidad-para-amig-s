@@ -18,6 +18,19 @@ window.NAVIDAD_AMIGOS = {
     'Que cada estrella nos recuerde una historia compartida.'
   ],
   starChallenge: '¡Conseguiste diez estrellas! El mejor regalo de este cielo es tener amigos con quienes compartirlo.',
+  giftMilestones: {
+    5: 'Cinco regalos atrapados: ¡ya llenaste de alegría esta noche!',
+    10: 'Diez regalos: ojalá nunca nos falten motivos para celebrar juntos.',
+    20: 'Veinte regalos: la amistad también es una sorpresa que se abre cada día.'
+  },
+  pairsWin: '¡Encontraste todas las parejas! Que esta Navidad nos regale recuerdos tan bonitos como nuestra amistad.',
+  // Las canciones se comparten desde el otro repositorio público; se cargan solo al pulsar Reproducir.
+  musicTracks: [
+    { name: 'Rudolph y canciones de Navidad · 1 hora', segments: Array.from({length: 12}, (_, i) => `https://iriosd-pixel.github.io/Navidad-/audios/navidad-${String(i).padStart(2, '0')}.m4a`) },
+    { name: 'All I Want for Christmas Is You · Mariah Carey', src: 'https://iriosd-pixel.github.io/Navidad-/audios/mariah-navidad.mp3' },
+    { name: 'Dulce Navidad · Villancico', src: 'https://iriosd-pixel.github.io/Navidad-/audios/dulce-navidad.mp3' },
+    { name: 'Villancicos de invierno · 1 hora', segments: Array.from({length: 13}, (_, i) => `https://iriosd-pixel.github.io/Navidad-/audios/coleccion-${String(i).padStart(2, '0')}.m4a`) }
+  ],
   people: {
     ismael: {
       name: 'Ismael Ríos', short: 'Ismael', aliases: ['Ismael', 'Ismael Ríos', 'Ismael Rios'],

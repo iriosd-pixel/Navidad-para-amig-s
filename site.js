@@ -206,6 +206,9 @@
       location.assign(match[1].page + (preview ? '?vista-previa=1' : ''));
     });
     const falling = $('#fallingGifts');
+    let caughtGifts = 0;
+    try { caughtGifts = Math.max(0, Number(sessionStorage.getItem('amigos-caught-gifts')) || 0); } catch {}
+    $('#giftCatch').textContent = `${caughtGifts} atrapados`;
     for (let i = 0; i < 12; i++) {
       const gift = document.createElement('button'); gift.type = 'button'; gift.className = 'falling-gift'; gift.textContent = '🎁';
       gift.setAttribute('aria-label', 'Tocar un regalo para ver un deseo de amistad');
@@ -213,9 +216,47 @@
       gift.style.setProperty('--delay', `${-i * 1.8}s`);
       gift.style.setProperty('--duration', `${12 + i % 4 * 2}s`);
       gift.style.setProperty('--rest', `${12 + (i * 17) % 70}%`);
-      gift.addEventListener('click', () => announce(config.countdownPhrases[(i + Math.floor(Math.random() * 4)) % config.countdownPhrases.length]));
+      gift.addEventListener('click', () => {
+        caughtGifts++; $('#giftCatch').textContent = `${caughtGifts} atrapados`;
+        try { sessionStorage.setItem('amigos-caught-gifts', String(caughtGifts)); } catch {}
+        announce(config.giftMilestones[caughtGifts] || config.countdownPhrases[(i + Math.floor(Math.random() * 4)) % config.countdownPhrases.length]);
+      });
       falling.append(gift);
     }
+    const pairsDialog = $('#pairsDialog'), pairsGrid = $('#pairsGrid');
+    let firstCard = null, waiting = false, matched = 0, round = 0;
+    function newPairs() {
+      round++; waiting = false; firstCard = null; matched = 0; pairsGrid.replaceChildren();
+      $('#pairsScore').textContent = '0 de 4 parejas';
+      const symbols = ['🎄','❄️','🔔','⭐','🎄','❄️','🔔','⭐'];
+      for (let i = symbols.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [symbols[i], symbols[j]] = [symbols[j], symbols[i]]; }
+      symbols.forEach((symbol, i) => {
+        const card = document.createElement('button'); card.type = 'button'; card.className = 'pair-card';
+        card.textContent = '✦'; card.setAttribute('aria-label', `Destapar carta ${i + 1}`);
+        card.addEventListener('click', () => {
+          if (waiting || card.classList.contains('revealed') || card.classList.contains('matched')) return;
+          card.classList.add('revealed'); card.textContent = symbol; card.setAttribute('aria-label', `Carta ${i + 1}: ${symbol}`);
+          if (!firstCard) { firstCard = card; return; }
+          const other = firstCard; firstCard = null;
+          if (other.textContent === symbol) {
+            other.classList.add('matched'); card.classList.add('matched');
+            $('#pairsScore').textContent = `${++matched} de 4 parejas`;
+            if (matched === 4) { $('#pairsScore').textContent = config.pairsWin; announce('¡Encontraste las cuatro parejas! ✦'); }
+          } else {
+            waiting = true; const currentRound = round;
+            setTimeout(() => {
+              if (round !== currentRound) return;
+              for (const item of [other, card]) { item.classList.remove('revealed'); item.textContent = '✦'; item.setAttribute('aria-label', 'Carta tapada'); }
+              waiting = false;
+            }, reduced ? 350 : 850);
+          }
+        });
+        pairsGrid.append(card);
+      });
+    }
+    $('#pairsOpen').addEventListener('click', () => { newPairs(); pairsDialog.showModal(); });
+    $('#pairsClose').addEventListener('click', () => pairsDialog.close());
+    $('#pairsReset').addEventListener('click', newPairs);
     let phraseIndex = 0;
     setInterval(() => { $('#gatePhrase').textContent = config.countdownPhrases[++phraseIndex % config.countdownPhrases.length]; }, 6500);
     $('#dailyWish').addEventListener('click', () => {
